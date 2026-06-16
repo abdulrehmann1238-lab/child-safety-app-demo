@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --background: #FAF9F6; /* Warm White Cream */
+  --foreground: #2D3E35; /* Deep Charcoal Sage */
+  
+  --color-cream: #FAF9F6;
+  --color-cream-dark: #F3EFE7;
+  --color-sage: #5E8C71;
+  --color-sage-light: #E8F0EB;
+  --color-sage-dark: #3F5E4C;
+  --color-sky: #5A9EC9;
+  --color-sky-light: #E8F1F6;
+  --color-sky-dark: #376E94;
+  --color-teal: #4B908F;
+  --color-teal-light: #E4F1F0;
+  --color-coral: #E37B69;
+  --color-coral-light: #FCECE8;
+  
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-outfit), sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-cream: var(--color-cream);
+  --color-cream-dark: var(--color-cream-dark);
+  --color-sage: var(--color-sage);
+  --color-sage-light: var(--color-sage-light);
+  --color-sage-dark: var(--color-sage-dark);
+  --color-sky: var(--color-sky);
+  --color-sky-light: var(--color-sky-light);
+  --color-sky-dark: var(--color-sky-dark);
+  --color-teal: var(--color-teal);
+  --color-teal-light: var(--color-teal-light);
+  --color-coral: var(--color-coral);
+  --color-coral-light: var(--color-coral-light);
+  
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sage);
+}
+
+/* Custom Map Popup Styling */
+.leaflet-popup-content-wrapper {
+  background: #FAF9F6 !important;
+  color: #2D3E35 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.leaflet-popup-tip {
+  background: #FAF9F6 !important;
+}
+
+/* Base custom styles */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Animations & Keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Apple-style smooth input */
+.input-premium {
+  @apply w-full px-4 py-3 bg-cream-dark/50 border border-sage-light rounded-xl outline-hidden focus:border-sage focus:bg-white transition-all duration-300 text-sm;
+}
